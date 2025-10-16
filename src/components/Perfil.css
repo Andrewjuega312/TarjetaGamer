@@ -1,0 +1,5 @@
+.perfil { display:flex; flex-direction:column; align-items:center; padding:8px; border:1px solid #ddd; border-radius:8px; width:180px; }
+.perfil-imagen { width:100%; height:auto; border-radius:50%; }
+.perfil-nombre { margin:8px 0 4px; }
+.perfil-rol { margin:0; font-weight:600; }
+.perfil-descripcion { font-size:0.9rem; color:#555; text-align:center; }

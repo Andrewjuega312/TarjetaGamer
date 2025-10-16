@@ -1,0 +1,216 @@
+/* Fondo general */
+.tarjeta-fondo {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #060814 0%, #071026 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #dbeafe;
+  font-family: 'Inter', sans-serif;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Partículas */
+.particulas {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.punto {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: #6fffdd;
+  border-radius: 50%;
+  opacity: 0.3;
+  animation: flotar 6s ease-in-out infinite;
+}
+
+@keyframes flotar {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-25px); }
+  100% { transform: translateY(0); }
+}
+
+/* Tarjeta base */
+.tarjeta {
+  width: 360px;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 0 10px 30px rgba(2, 6, 23, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  position: relative;
+  overflow: hidden;
+  z-index: 2;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.tarjeta:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 25px rgba(111, 255, 221, 0.2);
+}
+
+/* Borde brillante */
+.tarjeta-brillo {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  background: linear-gradient(90deg, #6fffdd, #6b8cff, #f72585);
+  border-radius: 20px;
+  filter: blur(12px);
+  opacity: 0.6;
+  animation: glow 5s linear infinite;
+  z-index: 1;
+}
+
+@keyframes glow {
+  0% { filter: blur(8px) hue-rotate(0deg); }
+  50% { filter: blur(18px) hue-rotate(120deg); }
+  100% { filter: blur(8px) hue-rotate(360deg); }
+}
+
+.tarjeta-contenido {
+  position: relative;
+  z-index: 2;
+}
+
+/* Parte superior */
+.tarjeta-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.avatar {
+  width: 76px;
+  height: 76px;
+  border-radius: 14px;
+  overflow: hidden;
+  position: relative;
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: relative;
+  z-index: 2;
+}
+
+/* Resplandor animado del Mini P.E.K.K.A */
+.resplandor {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  background: linear-gradient(90deg, #6fffdd, #6b8cff, #f72585);
+  filter: blur(18px);
+  opacity: 0.6;
+  animation: resplandor 3s ease-in-out infinite;
+}
+
+@keyframes resplandor {
+  0% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 0.9; transform: scale(1.2); }
+  100% { opacity: 0.4; transform: scale(1); }
+}
+
+/* Info del jugador */
+.nombre {
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.tag {
+  background: linear-gradient(90deg, #6fffdd, #6b8cff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: 600;
+  margin-left: 5px;
+}
+
+.rol {
+  font-size: 0.82rem;
+  color: #9aa7bf;
+}
+
+.badges {
+  display: flex;
+  gap: 8px;
+  margin-top: 5px;
+}
+
+.badge {
+  padding: 5px 8px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.02);
+  color: #9aa7bf;
+}
+
+/* XP */
+.xp {
+  margin-top: 10px;
+}
+
+.xp-barra {
+  height: 10px;
+  background: #0b1220;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.02);
+}
+
+.xp-llenado {
+  width: 67%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #6fffdd, #6b8cff);
+  animation: xpMovimiento 3s ease-in-out infinite alternate;
+}
+
+@keyframes xpMovimiento {
+  0% { width: 65%; }
+  100% { width: 70%; }
+}
+
+.xp-texto {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  color: #9aa7bf;
+  margin-top: 5px;
+}
+
+/* Stats */
+.stats {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.stat {
+  flex: 1;
+  padding: 12px;
+  border-radius: 12px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.01);
+  border: 1px solid rgba(255, 255, 255, 0.02);
+}
+
+.stat .num {
+  font-weight: 800;
+  font-size: 1.05rem;
+}
+
+.stat .lbl {
+  font-size: 0.78rem;
+  color: #9aa7bf;
+  margin-top: 4px;
+}
+
